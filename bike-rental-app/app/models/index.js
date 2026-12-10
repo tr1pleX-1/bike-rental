@@ -31,23 +31,6 @@ db.contractItem = require("./contract-item.model.js")(sequelize, Sequelize);
 db.payment = require("./payment.model.js")(sequelize, Sequelize);
 db.maintenance = require("./maintenance.model.js")(sequelize, Sequelize);
 
-// внешние ключи (связи схемы ЛР7)
-const restrict = { onDelete: "RESTRICT", onUpdate: "CASCADE" };
-const cascade = { onDelete: "CASCADE", onUpdate: "CASCADE" };
-
-db.bike.belongsTo(db.bikeCategory, { foreignKey: "categoryId", ...restrict });
-db.bike.belongsTo(db.rentalPoint, { foreignKey: "pointId", ...restrict });
-db.employee.belongsTo(db.rentalPoint, { foreignKey: "pointId", ...restrict });
-db.tariffPrice.belongsTo(db.tariff, { foreignKey: "tariffId", ...cascade });
-db.tariffPrice.belongsTo(db.bikeCategory, { foreignKey: "categoryId", ...restrict });
-db.contract.belongsTo(db.client, { foreignKey: "clientId", ...restrict });
-db.contract.belongsTo(db.employee, { foreignKey: "employeeId", ...restrict });
-db.contract.belongsTo(db.tariff, { foreignKey: "tariffId", ...restrict });
-db.contractItem.belongsTo(db.contract, { foreignKey: "contractId", ...cascade });
-db.contractItem.belongsTo(db.bike, { foreignKey: "bikeId", ...restrict });
-db.payment.belongsTo(db.contract, { foreignKey: "contractId", ...restrict });
-db.payment.belongsTo(db.employee, { foreignKey: "employeeId", ...restrict });
-db.maintenance.belongsTo(db.bike, { foreignKey: "bikeId", ...restrict });
-db.maintenance.belongsTo(db.employee, { foreignKey: "employeeId", ...restrict });
+require("./references.model.js")(db);
 
 module.exports = db;
