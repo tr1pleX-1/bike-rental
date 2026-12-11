@@ -30,6 +30,8 @@ app.get("/", (req, res) => {
   res.json({ message: "Welcome to bike-rental application." });
 });
 
+require("./app/routes/bikecategory.routes")(app);
+
 // set port, listen for requests
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
 app.listen(PORT, () => {
