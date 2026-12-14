@@ -31,6 +31,16 @@ app.get("/", (req, res) => {
 });
 
 require("./app/routes/bikecategory.routes")(app);
+require("./app/routes/rentalpoint.routes")(app);
+require("./app/routes/bike.routes")(app);
+require("./app/routes/client.routes")(app);
+require("./app/routes/employee.routes")(app);
+require("./app/routes/tariff.routes")(app);
+require("./app/routes/tariffprice.routes")(app);
+require("./app/routes/contract.routes")(app);
+require("./app/routes/contractitem.routes")(app);
+require("./app/routes/payment.routes")(app);
+require("./app/routes/maintenance.routes")(app);
 
 // set port, listen for requests
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
