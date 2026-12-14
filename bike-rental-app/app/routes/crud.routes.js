@@ -14,4 +14,5 @@ module.exports = (app, url, controller) => {
 
   app.use(url, router);
   console.log(`router for ${url} initialized`);
+  return router;
 };
