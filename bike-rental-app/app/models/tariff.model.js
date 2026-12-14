@@ -18,7 +18,7 @@ module.exports = (sequelize, Sequelize) => {
     }
   }, {
     // альтернативный ключ AK1: название + дата начала
-    indexes: [{ unique: true, fields: ["name", "startDate"] }]
+    indexes: [{ unique: true, fields: ["name", "start_date"] }]
   });
 
   return Tariff;
