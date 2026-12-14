@@ -10,7 +10,9 @@ employees.getPayments = (req, res) => {
   const to = req.query.to || "2100-01-01";
 
   // positional replacements: значения подставляются по порядку знаков ?
-  db.sequelize.query('SELECT p.* FROM payments p WHERE p.employee_id = ? AND p.pay_time >= CAST(? AS date) AND p.pay_time < CAST(? AS date) + 1 ORDER BY p.pay_time', {
+  db.sequelize.query(`SELECT p.* FROM payments p
+    WHERE p.employee_id = ? AND p.pay_time >= CAST(? AS date) AND p.pay_time < CAST(? AS date) + 1
+    ORDER BY p.pay_time`, {
     model: db.payment,
     mapToModel: true,
     replacements: [req.params.id, from, to],
